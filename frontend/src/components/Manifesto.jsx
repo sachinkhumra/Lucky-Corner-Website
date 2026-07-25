@@ -1,8 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const IMG_CATCH =
-  "https://images.pexels.com/photos/8352344/pexels-photo-8352344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=940";
+const IMG_CATCH = "/photos/cheffillet.jpg";
 
 const CHAPTERS = [
   {
@@ -57,7 +56,7 @@ export const Manifesto = () => {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2px]" style={{ boxShadow: "0 40px 90px -50px rgba(0,42,84,0.5)" }}>
               <motion.img
                 src={IMG_CATCH}
-                alt="Fresh seafood on ice"
+                alt="Filleting fresh fish in-store"
                 style={{ y: imgY, scale: 1.15 }}
                 className="absolute inset-0 w-full h-full object-cover"
               />

@@ -3,8 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
-const HERO_IMG =
-  "https://images.pexels.com/photos/36863867/pexels-photo-36863867.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=940";
+const HERO_IMG = "/photos/fishchips.jpg";
 
 const LINES = ["Fish & chips", "with heart,", "heritage", "& flavour."];
 
@@ -113,7 +112,7 @@ export const Hero = () => {
             initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-            className="relative aspect-[4/5] w-full max-w-[520px] mx-auto rounded-[2px] overflow-hidden"
+            className="relative aspect-[4/5] w-full max-w-[440px] mx-auto rounded-[2px] overflow-hidden"
             style={{ boxShadow: "0 40px 90px -40px rgba(0,42,84,0.55)" }}
           >
             <motion.img

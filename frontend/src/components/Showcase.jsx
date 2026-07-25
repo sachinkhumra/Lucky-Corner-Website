@@ -2,23 +2,23 @@ import { motion } from "framer-motion";
 
 const TILES = [
   {
-    label: "The Classic",
+    label: "Fresh Daily",
     title: "Fish & Chips",
-    img: "https://images.pexels.com/photos/2034899/pexels-photo-2034899.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=940",
+    img: "/photos/fishchips.jpg",
     span: "lg:col-span-3 lg:row-span-2",
     h: "h-[420px] lg:h-full",
   },
   {
-    label: "A Greek Corner",
-    title: "Gyros & Souvlaki",
-    img: "https://images.pexels.com/photos/29906167/pexels-photo-29906167.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    label: "From the Fryer",
+    title: "Calamari & Prawns",
+    img: "/photos/calamari.jpg",
     span: "lg:col-span-2",
     h: "h-[300px]",
   },
   {
-    label: "Stacked & Saucy",
-    title: "Burgers",
-    img: "https://images.pexels.com/photos/4571510/pexels-photo-4571510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    label: "Golden Bites",
+    title: "Scallops & Sides",
+    img: "/photos/scallopsbites.jpg",
     span: "lg:col-span-2",
     h: "h-[300px]",
   },
