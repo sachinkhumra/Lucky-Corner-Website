@@ -28,7 +28,7 @@ export const Hero = () => {
       id="top"
       ref={ref}
       data-testid="hero-section"
-      className="relative min-h-screen w-full overflow-hidden bg-white pt-28 lg:pt-0"
+      className="relative min-h-screen w-full overflow-hidden bg-white pt-28 lg:pt-28 lg:pb-16"
     >
       {/* faint oversized watermark */}
       <span
@@ -38,7 +38,7 @@ export const Hero = () => {
         est.
       </span>
 
-      <div className="relative z-10 max-w-[1500px] mx-auto px-6 lg:px-12 min-h-screen grid lg:grid-cols-[1.05fr_0.95fr] items-center gap-10">
+      <div className="relative z-10 max-w-[1500px] mx-auto px-6 lg:px-12 lg:min-h-[86vh] grid lg:grid-cols-[1.05fr_0.95fr] items-center gap-10">
         {/* Left — kinetic type */}
         <motion.div style={{ y: textY }} className="order-2 lg:order-1">
           <motion.div
@@ -57,7 +57,8 @@ export const Hero = () => {
             variants={lineParent}
             initial="hidden"
             animate="show"
-            className="font-display font-black text-[var(--navy)] text-[13.5vw] sm:text-[10vw] lg:text-[6.6vw] leading-[0.92] tracking-[-0.02em]"
+            className="font-display font-black text-[var(--navy)] leading-[0.92] tracking-[-0.02em]"
+            style={{ fontSize: "clamp(2.75rem, 7vw, 5.75rem)" }}
           >
             {LINES.map((line, i) => (
               <span key={i} className="reveal-mask">
@@ -72,22 +73,12 @@ export const Hero = () => {
             ))}
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 0.8 }}
-            className="mt-8 max-w-md text-[var(--slate)] text-base lg:text-lg leading-relaxed"
-          >
+          <p className="mt-8 max-w-md text-[var(--slate)] text-base lg:text-lg leading-relaxed">
             Donvale's family-run neighbourhood chippy. Clean, fresh seafood —
             never frozen — generous portions, and old-school comfort food done right.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.25, duration: 0.8 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href="#menu"
               data-testid="hero-menu-btn"
@@ -103,7 +94,7 @@ export const Hero = () => {
             >
               Call {CONTACT.phone}
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Right — floating clipped dish */}
