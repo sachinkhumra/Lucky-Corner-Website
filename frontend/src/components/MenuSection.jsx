@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MENU } from "../data/menu";
+import { GreekFlag } from "./GreekFlag";
 
 const rowReveal = {
   hidden: { opacity: 0, y: 18 },
@@ -13,6 +14,12 @@ const Category = ({ cat }) => (
       <div className="lg:sticky lg:top-40 self-start">
         <span className="font-mono text-[var(--azure)] text-xs tracking-[0.2em]">{cat.no} / 07</span>
         <h3 className="font-display text-4xl lg:text-6xl text-[var(--navy)] tracking-tight leading-[0.95] mt-3">{cat.title}</h3>
+        {cat.id === "gyros" && (
+          <div className="mt-4 flex items-center gap-2.5" data-testid="greek-flag-accent">
+            <GreekFlag className="w-8 h-auto" />
+            <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--slate)]">Greek Specialty</span>
+          </div>
+        )}
         <p className="mt-4 text-[var(--slate)] italic font-display text-lg lg:text-xl">{cat.tagline}</p>
       </div>
 
