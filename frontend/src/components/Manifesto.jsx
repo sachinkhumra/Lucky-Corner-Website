@@ -58,7 +58,7 @@ export const Manifesto = () => {
           viewport={{ once: true, margin: "-80px" }}
           className="font-display text-4xl sm:text-5xl lg:text-6xl text-[var(--navy)] tracking-tight leading-none mb-14"
         >
-          A Greek family, <span className="italic text-[var(--azure)]">by the sea of Donvale.</span>
+          A Greek family, <span className="italic text-[var(--azure)]">a taste of the Mediterranean.</span>
         </motion.h2>
 
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-24 items-start">
