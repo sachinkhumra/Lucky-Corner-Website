@@ -32,14 +32,14 @@ export const Nav = () => {
     >
       <nav className="max-w-[1500px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
         <a href="#top" data-testid="nav-logo" className="flex items-center gap-3 group">
-          <span
-            className="grid place-items-center w-9 h-9 rounded-full text-white text-[13px] font-mono font-semibold"
-            style={{ background: "var(--navy)" }}
-          >
-            LC
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--navy)] hidden sm:block">
+          <img
+            src="/logo-transparent.png"
+            alt="Lucky Corner Fish & Chippery"
+            className="h-11 w-11 object-contain transition-transform duration-500 group-hover:rotate-[8deg]"
+          />
+          <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--navy)] hidden sm:block leading-tight">
             Lucky&nbsp;Corner
+            <span className="block text-[8px] tracking-[0.34em] text-[var(--slate)]">Fish &amp; Chippery</span>
           </span>
         </a>
 

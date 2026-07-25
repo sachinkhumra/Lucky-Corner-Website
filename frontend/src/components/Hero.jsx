@@ -50,7 +50,7 @@ export const Hero = () => {
           >
             <span className="h-px w-12 bg-[var(--azure)]" />
             <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--slate)]">
-              Est. Donvale · 65 Mitcham Rd
+              Est. 2025 · Donvale · 65 Mitcham Rd
             </span>
           </motion.div>
 
