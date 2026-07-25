@@ -3,8 +3,10 @@ export const CONTACT = {
   name: "Lucky Corner Fish & Chips",
   address: "65 Mitcham Rd, Donvale VIC 3111",
   suburb: "Donvale, Victoria",
-  phone: "(03) 9842 0000",
-  phoneHref: "tel:+61398420000",
+  phone: "(03) 8828 9658",
+  phoneHref: "tel:+61388289658",
+  website: "www.luckycornerfc.com.au",
+  websiteHref: "https://www.luckycornerfc.com.au",
   established: "Donvale",
   hours: [
     { day: "Mon – Thu", time: "11:00 — 20:30" },

@@ -3,14 +3,16 @@
 @tailwind utilities;
 
 :root {
-    --navy: #002a54;
-    --ocean: #00509e;
-    --azure: #0077c8;
+    --navy: #313f8e;
+    --ocean: #4a5db0;
+    --periwinkle: #788ccd;
+    --sky: #a6d3f5;
+    --azure: #2fa8e0;
     --white: #ffffff;
-    --ice: #f2f7fa;
-    --ink: #001730;
-    --slate: #4a6277;
-    --hair: #d8e6f0;
+    --ice: #eef4fc;
+    --ink: #1e2657;
+    --slate: #5a6690;
+    --hair: #d3e2f3;
 }
 
 * {

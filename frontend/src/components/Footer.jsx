@@ -39,10 +39,19 @@ export const Footer = () => (
             <Phone size={18} />
             <span className="font-mono text-[10px] tracking-[0.25em] uppercase">Order by Phone</span>
           </div>
-          <a href={CONTACT.phoneHref} data-testid="footer-phone" className="font-display text-2xl lg:text-3xl hover:text-[var(--azure)] transition-colors">
+          <a href={CONTACT.phoneHref} data-testid="footer-phone" className="font-display text-2xl lg:text-3xl hover:text-[var(--sky)] transition-colors">
             {CONTACT.phone}
           </a>
           <p className="mt-3 text-white/50 text-sm">Call ahead — we'll have it hot and ready.</p>
+          <a
+            href={CONTACT.websiteHref}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="footer-website"
+            className="inline-block mt-4 font-mono text-[11px] tracking-[0.18em] uppercase text-white/70 border-b border-white/30 pb-1 transition-colors hover:text-white"
+          >
+            {CONTACT.website}
+          </a>
         </div>
 
         <div>
