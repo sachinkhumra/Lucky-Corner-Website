@@ -1,10 +1,11 @@
 const WORDS = [
   "Never Frozen",
-  "Generous Portions",
-  "Family Run",
-  "Lilydale Free Range",
+  "Greek Family Run",
+  "Kali Orexi",
+  "Gyros & Souvláki",
   "Fresh Seafood",
   "Golden Chips",
+  "Philoxenia",
 ];
 
 export const Marquee = () => {

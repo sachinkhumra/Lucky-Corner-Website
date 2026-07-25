@@ -87,10 +87,10 @@ export const Footer = () => (
     <div className="border-t border-white/10">
       <div className="max-w-[1500px] mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row justify-between items-center gap-3">
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-          © {new Date().getFullYear()} Lucky Corner Fish &amp; Chips · {CONTACT.suburb}
+          © {new Date().getFullYear()} Lucky Corner Fish &amp; Chippery · {CONTACT.suburb}
         </span>
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-          Never frozen · Family run
+          Καλή όρεξη · Greek family run
         </span>
       </div>
     </div>

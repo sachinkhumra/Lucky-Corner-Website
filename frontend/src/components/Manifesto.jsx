@@ -12,12 +12,12 @@ const CHAPTERS = [
   {
     no: "02",
     title: "The Craft",
-    body: "Old-school comfort food done right. Golden chips, Lilydale free-range chicken and a little Greek corner of gyros — generous portions, honest prices.",
+    body: "A little Greek soul in every serve. Char-grilled lamb and chicken gyros, hand-wrapped souvlaki, house-made tzatziki and crisp Greek salads — made the way yiayia would want, alongside golden chips and Lilydale free-range chicken.",
   },
   {
     no: "03",
-    title: "The Corner",
-    body: "Proudly family-run and community-loved. Lucky Corner is Donvale's neighbourhood go-to — with heart, heritage and a fresh new blue-and-white look.",
+    title: "The Family",
+    body: "Proudly run by a warm Greek family and loved by the community, Lucky Corner brings a taste of the Mediterranean to Donvale — fish & chips with heart, heritage, and plenty of philoxenia (that's Greek for looking after your guests).",
   },
 ];
 
@@ -46,9 +46,20 @@ export const Manifesto = () => {
           viewport={{ once: true, margin: "-80px" }}
           className="flex items-center gap-4 mb-16"
         >
-          <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--slate)]">Our Story</span>
+          <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--slate)]">Καλώς ήρθατε · Our Story</span>
           <span className="h-px flex-1 bg-[var(--hair)]" />
         </motion.div>
+
+        <motion.h2
+          variants={reveal}
+          custom={0}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          className="font-display text-4xl sm:text-5xl lg:text-6xl text-[var(--navy)] tracking-tight leading-none mb-14"
+        >
+          A Greek family, <span className="italic text-[var(--azure)]">by the sea of Donvale.</span>
+        </motion.h2>
 
         <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-14 lg:gap-24 items-start">
           {/* sticky image */}

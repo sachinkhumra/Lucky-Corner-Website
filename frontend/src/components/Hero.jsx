@@ -74,8 +74,9 @@ export const Hero = () => {
           </motion.h1>
 
           <p className="mt-8 max-w-md text-[var(--slate)] text-base lg:text-lg leading-relaxed">
-            Donvale's family-run neighbourhood chippy. Clean, fresh seafood —
-            never frozen — generous portions, and old-school comfort food done right.
+            Run by a proud Greek family, Lucky Corner is Donvale's
+            neighbourhood chippy — clean, fresh seafood (never frozen), golden
+            chips, and a little Greek soul in every serve.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
