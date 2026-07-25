@@ -1,0 +1,103 @@
+{
+  "theme_and_concept": {
+    "name": "Lucky Corner Fish & Chips",
+    "theme": "light",
+    "vibe": "Fresh seaside fish & chip shop, crisp blue and white palette, simple, bright, welcoming, yet award-worthy and premium.",
+    "archetype": "SWISS & HIGH-CONTRAST (Clarity) mixed with ORGANIC & EARTHY (Seaside adaptation)",
+    "general_instructions": "This is a single-page showcase. No payments or auth. Focus on heavy typography, massive negative space, and premium motion choreography."
+  },
+  "colors": {
+    "primary": "#002A54",
+    "secondary": "#00509E",
+    "accent": "#0077C8",
+    "background": "#FFFFFF",
+    "surface": "#F2F7FA",
+    "text_primary": "#001730",
+    "text_secondary": "#4A6277",
+    "border": "#D8E6F0",
+    "instructions": "Use Deep Ocean Navy (#002A54) as the core anchor. Pure white backgrounds for maximum freshness. Avoid muddy greys; use pale ice blues (#F2F7FA) for subtle container backgrounds."
+  },
+  "typography": {
+    "heading_font": "Playfair Display",
+    "body_font": "Manrope",
+    "accent_font": "JetBrains Mono",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none font-bold",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl lg:text-3xl",
+      "body": "text-base lg:text-lg leading-relaxed",
+      "labels": "text-xs uppercase tracking-[0.2em] font-medium"
+    },
+    "rules": "Never use Inter for headings. Use Playfair Display for dramatic, heritage feel, paired with technical Mono for labels/numbers. Left-align most text."
+  },
+  "layouts": {
+    "global_spacing": "Generous Spacing Philosophy: use p-8, p-12, p-16, p-24.",
+    "bento_grid": "For the signature dishes showcase, use MODE A: THE 'TETRIS' GRID. Asymmetric, wide gaps (gap-8 to gap-12).",
+    "alignment": "Optical alignment over geometrical. Asymmetry creates tension and interest.",
+    "container": "Use fluid widths with pure HTML/Tailwind standard sections. Direct grid children only."
+  },
+  "motion": {
+    "hero_reveal": "Signature on-load reveal: line-by-line masked reveal using framer-motion. TranslateY from 100% to 0% with overflow-hidden wrappers on lines.",
+    "scroll_effects": "Use @studio-freight/lenis for momentum scrolling. Essential for the premium feel.",
+    "micro_interactions": "Hover states on all buttons/dishes. Image scale-ups, color shifts."
+  },
+  "visual_enhancers": {
+    "surface_strategy": "Grid Borders (The Technical Look) for Menu section. Flat Solid surfaces for most layout. Glassmorphism only on sticky nav.",
+    "textures": "Add a very subtle grain/noise overlay (2-3% opacity) globally to reduce digital flatness.",
+    "marquee": "The Editorial Ribbon: Very slow smooth drift, pale blue background, dark navy text, large gaps (gap-32), using Playfair Display."
+  },
+  "component_guidelines": {
+    "hero": "Kinetic Hero with large typography. Asymmetric layout with product imagery right-aligned or overlapping. Ensure contrast with text shadows if text overlaps image.",
+    "manifesto": "Numbered manifesto chapters. Use Mono font for chapter numbers (01, 02). Staggered text blocks. High typographical tension.",
+    "menu_display": "Native HTML menu. Card-less design! Use subtle 1px border-b for rows. Name on left, price on right with dotted leaders. Sticky section headers.",
+    "dishes_showcase": "Real product photography treated deliberately. Use clipped frames, spotlight lighting effect, and parallax on scroll.",
+    "footer": "Contact info, opening hours, location. Massive 'LUCKY CORNER' typographic stamp at the bottom (text-[10vw]). Invert colors (Navy bg, White text)."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/36863867/pexels-photo-36863867.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Hero / Signature Dish",
+        "description": "Crisp fish and chips served with peas and tartar sauce on a white plate. Best for Hero cutout or main showcase."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1697748836791-9ddf7e616ece?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxjcmlzcHklMjBmaXNoJTIwYW5kJTIwY2hpcHN8ZW58MHx8fHwxNzg0OTU1NzE1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Menu Section Image",
+        "description": "Fried fish and fries overhead shot. Use in signature dishes showcase."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758580815151-254c8aa7ce75?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxmcmVzaCUyMHNlYWZvb2QlMjByZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzg0OTU1NzE1fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Brand Story / Manifesto",
+        "description": "Fresh seafood displayed, great for 'The Catch' manifesto chapter."
+      },
+      {
+        "url": "https://images.pexels.com/photos/4571510/pexels-photo-4571510.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Menu Feature - Burgers",
+        "description": "Appetizing hamburger with French fries. Use for Burgers section visual."
+      }
+    ]
+  },
+  "3d_libraries": {
+    "recommendation": "Framer Motion 3D or React Spring Parallax",
+    "instructions": "Implement one subtle parallax/3D hero moment. Layer the hero dish image so it floats/rotates slightly relative to scroll position. Use standard framer-motion scroll hooks for this."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 contrast. Deep Ocean Navy on Pure White is excellent.",
+    "motion": "Respect prefers-reduced-motion via Tailwind variants.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) only for sticky headers. Never on transparent backgrounds over text.",
+    "You MUST NOT apply universal transition (e.g., transition: all). Always add transitions for specific properties.",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute."
+  ]
+}
