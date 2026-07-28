@@ -35,7 +35,7 @@ export const Nav = () => {
           <img
             src="/logo-transparent.png"
             alt="Lucky Corner Fish & Chippery"
-            className="h-11 w-11 object-contain transition-transform duration-500 group-hover:rotate-[8deg]"
+            className="h-16 w-16 object-contain transition-transform duration-500 group-hover:rotate-[8deg]"
           />
           <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--navy)] hidden sm:block leading-tight">
             Lucky&nbsp;Corner

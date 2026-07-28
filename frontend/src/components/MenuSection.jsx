@@ -8,11 +8,17 @@ const rowReveal = {
   show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 } }),
 };
 
-const Category = ({ cat }) => (
+const priceLabel = (p) => {
+  if (!p || p === "—") return "MP";
+  if (p.includes("$")) return p;
+  return /^\d/.test(p) ? `$${p}` : p;
+};
+
+const Category = ({ cat, total }) => (
   <div id={`cat-${cat.id}`} data-testid={`menu-cat-${cat.id}`} className="scroll-mt-40 py-14 lg:py-20 border-t border-[var(--hair)]">
     <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16">
       <div className="lg:sticky lg:top-40 self-start">
-        <span className="font-mono text-[var(--azure)] text-xs tracking-[0.2em]">{cat.no} / 07</span>
+        <span className="font-mono text-[var(--azure)] text-xs tracking-[0.2em]">{cat.no} / {total}</span>
         <h3 className="font-display text-4xl lg:text-6xl text-[var(--navy)] tracking-tight leading-[0.95] mt-3">{cat.title}</h3>
         {cat.id === "gyros" && (
           <div className="mt-4 flex items-center gap-2.5" data-testid="greek-flag-accent">
@@ -42,7 +48,7 @@ const Category = ({ cat }) => (
             </div>
             <span className="dotted-leader" />
             <span className="font-mono text-[var(--navy)] text-sm lg:text-base whitespace-nowrap pb-0.5">
-              {it.price === "—" ? "MP" : `$${it.price}`}
+              {priceLabel(it.price)}
             </span>
           </motion.div>
         ))}
@@ -102,7 +108,7 @@ export const MenuSection = () => {
 
       <div className="max-w-[1500px] mx-auto px-6 lg:px-12 pb-10">
         {MENU.map((cat) => (
-          <Category key={cat.id} cat={cat} />
+          <Category key={cat.id} cat={cat} total={String(MENU.length).padStart(2, "0")} />
         ))}
       </div>
       <style>{`.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}`}</style>
