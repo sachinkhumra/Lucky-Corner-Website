@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend-only re-verification of Uber Eats integration, desktop/mobile nav CTAs, souvlaki-menu-btn anchor-scroll bug fix, opaque mobile menu, and 9-category menu regression. All 5 Uber Eats entry points (nav-ubereats-btn, hero-ubereats-btn, souvlaki-ubereats-btn, footer-ubereats, nav-mobile-ubereats) have the exact required URL with target=_blank rel=noreferrer. The previously-failing souvlaki-menu-btn undershoot is FIXED: gyros heading lands at y=95.8 on desktop both from top-of-page and when re-clicked while already at the souvlaki section, and y=96.0 on mobile. Mobile menu background is fully opaque rgb(255,255,255) opacity 1, shows 4 links + green Uber Eats CTA. 9 categories + 9 tabs render, tab navigation works, souvlaki banner image loads (naturalWidth 1264), footer contacts/hours correct. Zero console errors and zero broken images on both viewports.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Menu section (desktop)", "issues": ["Category tab pill active state stays on 'FISH' even after anchor-scrolling to 'Souvlaki & Gyros' (no scroll-spy sync) - cosmetic inconsistency only"]},
+      {"screen": "Footer (desktop 1440)", "issues": ["Address ' 65 Mitcham Rd, Donvale VIC 3111' wraps awkwardly, second line is just '3111' and the first line touches the column edge - consider narrowing/tightening the column"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "App.js anchor handler computes target as getBoundingClientRect().top + scrollY - 96 with lenis.scrollTo(force:true) - verified correct and idempotent for repeated clicks.",
+    "Optional: sync menu tab active state with the visible category on scroll (IntersectionObserver) for consistency."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped, static site)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static marketing site, no backend. Lenis smooth scroll requires ~3s waits after clicking anchors before asserting bounding boxes. Uber Eats URL constant lives in /app/frontend/src/data/menu.js CONTACT.uberEats. Anchor targets land at y~96 (nav offset); tab-driven navigation lands at y~160 due to the sticky tab bar (scroll-mt-40) which appears intentional.",
+  "rca_of_the_issue": "Iteration 5's ~904px undershoot was caused by relying on element-based lenis.scrollTo without force; the fix passes a numeric absolute offset with {force:true}, which resolves stale positions during in-flight smooth scrolls. Re-verified in both cold and already-scrolled states."
+}

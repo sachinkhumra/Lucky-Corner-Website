@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ShoppingBag } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
 const HERO_IMG = "/photos/fishchips.jpg";
@@ -80,6 +80,17 @@ export const Hero = () => {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href={CONTACT.uberEats}
+              target="_blank"
+              rel="noreferrer"
+              data-testid="hero-ubereats-btn"
+              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[13px] font-mono tracking-[0.15em] uppercase text-black transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+              style={{ background: "#06C167" }}
+            >
+              <ShoppingBag size={15} strokeWidth={2.4} />
+              Order on Uber Eats
+            </a>
             <a
               href="#menu"
               data-testid="hero-menu-btn"

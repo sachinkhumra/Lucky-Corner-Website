@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Clock } from "lucide-react";
+import { MapPin, Phone, Clock, ShoppingBag } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
 export const Footer = () => (
@@ -51,6 +51,17 @@ export const Footer = () => (
             className="inline-block mt-4 font-mono text-[11px] tracking-[0.18em] uppercase text-white/70 border-b border-white/30 pb-1 transition-colors hover:text-white"
           >
             {CONTACT.website}
+          </a>
+          <a
+            href={CONTACT.uberEats}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="footer-ubereats"
+            className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-black text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "#06C167" }}
+          >
+            <ShoppingBag size={15} strokeWidth={2.4} />
+            Order on Uber Eats
           </a>
         </div>
 

@@ -34,7 +34,8 @@ function App() {
         const el = document.querySelector(id);
         if (el) {
           e.preventDefault();
-          lenis.scrollTo(el, { offset: -96 });
+          const target = el.getBoundingClientRect().top + window.scrollY - 96;
+          lenis.scrollTo(target, { force: true });
         }
       }
     };

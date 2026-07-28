@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Menu as MenuIcon, X } from "lucide-react";
+import { Phone, Menu as MenuIcon, X, ShoppingBag } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
 const LINKS = [
@@ -61,15 +61,26 @@ export const Nav = () => {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <a
+            href={CONTACT.uberEats}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="nav-ubereats-btn"
+            className="inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 text-black text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "#06C167" }}
+          >
+            <ShoppingBag size={14} strokeWidth={2.4} />
+            <span className="hidden sm:inline">Uber Eats</span>
+          </a>
           <a
             href={CONTACT.phoneHref}
             data-testid="nav-call-btn"
-            className="flex items-center gap-2 rounded-full px-5 py-2.5 text-white text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            aria-label="Call to order"
+            className="grid place-items-center w-11 h-11 rounded-full text-white transition-transform duration-300 hover:scale-[1.06] active:scale-95"
             style={{ background: "var(--navy)" }}
           >
-            <Phone size={14} strokeWidth={2.4} />
-            <span className="hidden sm:inline">Call to Order</span>
+            <Phone size={15} strokeWidth={2.4} />
           </a>
 
           <button
@@ -92,6 +103,7 @@ export const Nav = () => {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="md:hidden overflow-hidden border-t border-[var(--hair)]"
+            style={{ background: "#ffffff" }}
           >
             <div className="px-6 py-4 flex flex-col">
               {LINKS.map((l) => (
@@ -100,11 +112,23 @@ export const Nav = () => {
                   href={l.href}
                   onClick={() => setOpen(false)}
                   data-testid={`nav-mobile-link-${l.label.toLowerCase()}`}
-                  className="font-display text-2xl text-[var(--navy)] py-3 border-b border-[var(--hair)] last:border-0"
+                  className="font-display text-2xl text-[var(--navy)] py-3 border-b border-[var(--hair)]"
                 >
                   {l.label}
                 </a>
               ))}
+              <a
+                href={CONTACT.uberEats}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                data-testid="nav-mobile-ubereats"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-black text-[13px] font-mono tracking-[0.15em] uppercase"
+                style={{ background: "#06C167" }}
+              >
+                <ShoppingBag size={15} strokeWidth={2.4} />
+                Order on Uber Eats
+              </a>
             </div>
           </motion.div>
         )}

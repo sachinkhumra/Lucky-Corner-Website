@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { ShoppingBag } from "lucide-react";
 import { GreekFlag } from "./GreekFlag";
+import { CONTACT } from "../data/menu";
 
 export const SouvlakiFeature = () => {
   const ref = useRef(null);
@@ -47,6 +49,17 @@ export const SouvlakiFeature = () => {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
+            href={CONTACT.uberEats}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="souvlaki-ubereats-btn"
+            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-black text-[13px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "#06C167" }}
+          >
+            <ShoppingBag size={15} strokeWidth={2.4} />
+            Order on Uber Eats
+          </a>
+          <a
             href="#cat-gyros"
             data-testid="souvlaki-menu-btn"
             className="rounded-full px-7 py-3.5 text-white text-[13px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
@@ -54,9 +67,6 @@ export const SouvlakiFeature = () => {
           >
             See the Souvláki menu
           </a>
-          <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--slate)]">
-            Authentic Greek flavours · Made the traditional way
-          </span>
         </div>
       </div>
     </section>
