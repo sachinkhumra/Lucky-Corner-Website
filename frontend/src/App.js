@@ -34,7 +34,7 @@ function App() {
         const el = document.querySelector(id);
         if (el) {
           e.preventDefault();
-          lenis.scrollTo(el, { offset: -60 });
+          lenis.scrollTo(el, { offset: -96 });
         }
       }
     };

@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only regression run (no backend) on Lucky Corner site at 390x844 and 1440x900. Verified new mobile hamburger nav, new souvlaki banner image, Lenis -96 anchor offset, and full regression (hero, 9 menu categories, highlight panels, tab stars, footer). Everything passed except one reproducible desktop anchor-scroll bug: the 'See the Souvláki menu' button (souvlaki-menu-btn) undershoots by ~904px and lands on 'Seafood & Calamari' instead of 'Souvlaki & Gyros'. Zero console errors, zero broken images.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Desktop (1440x900) souvlaki-menu-btn -> #cat-gyros", "issue": "Lenis smooth-scroll settles at scrollY 5955 while correct target is 6859 (element abs top 6954.8 - 96). Reproduced 2/2 times; viewport ends on the 'Seafood & Calamari' category, so the CTA appears to link to the wrong section. Same anchor works correctly (top=96) when clicked from the top of the page and on mobile (390x844 gives top=96), so it only fails when clicked while parked at the souvlaki section right after a previous Lenis scrollTo.", "affected_selectors": ["[data-testid=\"souvlaki-menu-btn\"]", "#cat-gyros"]}
+    ],
+    "design_issues": [
+      {"screen": "Mobile nav menu panel (390x844)", "issues": ["Panel background is the same translucent rgba(255,255,255,0.82) blur as the header, so page content (hero image/text) is visible through the open menu; links are readable but the panel looks unfinished. Consider an opaque/heavier backdrop."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix desktop souvlaki-menu-btn anchor scroll undershoot (~904px). Suggested: in App.js compute the numeric target instead of passing the element, e.g. lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - 96, { force: true }) — this avoids Lenis' stale animatedScroll/element resolution after a prior programmatic scroll.",
+    "Optional: give the mobile nav dropdown an opaque background so page content doesn't bleed through."
+  ],
+  "critical_code_review_comments": [
+    "App.js global anchor handler relies on lenis.scrollTo(element); element-based resolution is where the undershoot originates — prefer numeric target computed at click time.",
+    "MenuSection.jsx tab handler uses native scrollIntoView({behavior:'smooth'}) while the rest of the app uses Lenis; mixing the two is inconsistent (it currently works: cat-gyros lands at top=159 with scroll-mt-40) but should be routed through Lenis for consistent offset."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "95% (19/20 checks passed)"},
+  "seed_data_creation": "None",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified PASS: mobile hamburger (nav-mobile-toggle) opens/closes nav-mobile-menu; all 4 nav-mobile-link-* (story/souvláki/menu/visit) close the menu and scroll with section top ~96 (clear of 80px nav); desktop nav links inline + hamburger hidden; souvlaki banner /photos/souvlaki-banner-clean.jpg loads (1264x848); 9 menu categories; menu-highlight-gyros navy rgb(49,63,142) + menu-highlight-fish ice; star SVGs present on menu-tab-fish/menu-tab-gyros; footer contacts render; no broken images; no console errors on either viewport. Only open defect: desktop souvlaki-menu-btn scroll undershoot (see integration_issues).",
+  "rca_of_the_issue": "Desktop: clicking souvlaki-menu-btn while at the souvlaki section triggers App.js lenis.scrollTo(el,{offset:-96}); Lenis eases to 5955 and stops (verified with 300ms scrollY sampling — smooth easing, not an interruption), while the element's absolute top is 6954.8 (document height and element position unchanged before/after, so no layout shift). Injecting a plain anchor to #cat-gyros and clicking from scroll top lands correctly at 96, so Lenis resolves the element position against a stale internal animatedScroll after the preceding programmatic scroll. Fix by passing a numeric target."
+}

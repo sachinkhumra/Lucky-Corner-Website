@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Phone } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Phone, Menu as MenuIcon, X } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
 const LINKS = [
@@ -12,11 +12,14 @@ const LINKS = [
 
 export const Nav = () => {
   const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40);
     window.addEventListener("scroll", on);
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  const glassy = solid || open;
 
   return (
     <motion.header
@@ -26,13 +29,13 @@ export const Nav = () => {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
       className="fixed top-0 inset-x-0 z-50 transition-colors duration-500"
       style={{
-        background: solid ? "rgba(255,255,255,0.72)" : "transparent",
-        backdropFilter: solid ? "blur(18px)" : "none",
-        borderBottom: solid ? "1px solid var(--hair)" : "1px solid transparent",
+        background: glassy ? "rgba(255,255,255,0.82)" : "transparent",
+        backdropFilter: glassy ? "blur(18px)" : "none",
+        borderBottom: glassy ? "1px solid var(--hair)" : "1px solid transparent",
       }}
     >
       <nav className="max-w-[1500px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-        <a href="#top" data-testid="nav-logo" className="flex items-center gap-3 group">
+        <a href="#top" data-testid="nav-logo" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
           <img
             src="/logo-transparent.png"
             alt="Lucky Corner Fish, Chippery & Souvláki"
@@ -58,16 +61,54 @@ export const Nav = () => {
           ))}
         </div>
 
-        <a
-          href={CONTACT.phoneHref}
-          data-testid="nav-call-btn"
-          className="flex items-center gap-2 rounded-full px-5 py-2.5 text-white text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-          style={{ background: "var(--navy)" }}
-        >
-          <Phone size={14} strokeWidth={2.4} />
-          <span className="hidden sm:inline">Call to Order</span>
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href={CONTACT.phoneHref}
+            data-testid="nav-call-btn"
+            className="flex items-center gap-2 rounded-full px-5 py-2.5 text-white text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "var(--navy)" }}
+          >
+            <Phone size={14} strokeWidth={2.4} />
+            <span className="hidden sm:inline">Call to Order</span>
+          </a>
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            data-testid="nav-mobile-toggle"
+            aria-label="Toggle menu"
+            className="md:hidden grid place-items-center w-11 h-11 rounded-full border border-[var(--hair)] text-[var(--navy)] bg-white/60"
+          >
+            {open ? <X size={18} /> : <MenuIcon size={18} />}
+          </button>
+        </div>
       </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            data-testid="nav-mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden overflow-hidden border-t border-[var(--hair)]"
+          >
+            <div className="px-6 py-4 flex flex-col">
+              {LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  data-testid={`nav-mobile-link-${l.label.toLowerCase()}`}
+                  className="font-display text-2xl text-[var(--navy)] py-3 border-b border-[var(--hair)] last:border-0"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 };

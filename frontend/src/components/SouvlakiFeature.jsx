@@ -38,7 +38,7 @@ export const SouvlakiFeature = () => {
           style={{ boxShadow: "0 50px 100px -50px rgba(0,42,84,0.55)", border: "1px solid var(--hair)" }}
         >
           <motion.img
-            src="/photos/souvlaki-banner.jpg"
+            src="/photos/souvlaki-banner-clean.jpg"
             alt="Lucky Corner Greek Traditional Souvlaki"
             style={{ scale: imgScale }}
             className="w-full h-auto block"
