@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 import { MENU } from "../data/menu";
 import { GreekFlag } from "./GreekFlag";
 
@@ -18,16 +19,60 @@ const priceLabel = (p) => {
 const Category = ({ cat, total }) => (
   <div id={`cat-${cat.id}`} data-testid={`menu-cat-${cat.id}`} className="scroll-mt-40 py-14 lg:py-20 border-t border-[var(--hair)]">
     <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16">
-      <div className="lg:sticky lg:top-40 self-start">
-        <span className="font-mono text-[var(--azure)] text-xs tracking-[0.2em]">{cat.no} / {total}</span>
-        <h3 className="font-display text-4xl lg:text-6xl text-[var(--navy)] tracking-tight leading-[0.95] mt-3">{cat.title}</h3>
+      <div
+        className={`lg:sticky lg:top-40 self-start ${cat.highlight ? "rounded-[4px] p-6 lg:p-7" : ""}`}
+        data-testid={cat.highlight ? `menu-highlight-${cat.id}` : undefined}
+        style={
+          cat.highlight
+            ? {
+                background: cat.strong ? "var(--navy)" : "var(--ice)",
+                borderLeft: `3px solid ${cat.strong ? "var(--azure)" : "var(--azure)"}`,
+                boxShadow: cat.strong ? "0 30px 70px -40px rgba(0,42,84,0.6)" : "none",
+              }
+            : undefined
+        }
+      >
+        {cat.highlight && (
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 mb-4"
+            style={{
+              background: cat.strong ? "var(--azure)" : "#fff",
+              border: cat.strong ? "none" : "1px solid var(--hair)",
+            }}
+          >
+            <Star size={12} fill={cat.strong ? "#fff" : "var(--azure)"} stroke="none" />
+            <span
+              className="font-mono text-[10px] tracking-[0.22em] uppercase"
+              style={{ color: cat.strong ? "#fff" : "var(--navy)" }}
+            >
+              {cat.highlight}
+            </span>
+          </div>
+        )}
+        <span
+          className="block font-mono text-xs tracking-[0.2em]"
+          style={{ color: cat.strong ? "rgba(255,255,255,0.6)" : "var(--azure)" }}
+        >
+          {cat.no} / {total}
+        </span>
+        <h3
+          className="font-display text-4xl lg:text-6xl tracking-tight leading-[0.95] mt-3"
+          style={{ color: cat.strong ? "#fff" : "var(--navy)" }}
+        >
+          {cat.title}
+        </h3>
         {cat.id === "gyros" && (
           <div className="mt-4 flex items-center gap-2.5" data-testid="greek-flag-accent">
             <GreekFlag className="w-8 h-auto" />
-            <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--slate)]">Greek Specialty</span>
+            <span className="font-mono text-[10px] tracking-[0.22em] uppercase" style={{ color: "rgba(255,255,255,0.75)" }}>Greek Specialty</span>
           </div>
         )}
-        <p className="mt-4 text-[var(--slate)] italic font-display text-lg lg:text-xl">{cat.tagline}</p>
+        <p
+          className="mt-4 italic font-display text-lg lg:text-xl"
+          style={{ color: cat.strong ? "rgba(255,255,255,0.8)" : "var(--slate)" }}
+        >
+          {cat.tagline}
+        </p>
       </div>
 
       <div>
@@ -93,13 +138,16 @@ export const MenuSection = () => {
                 key={c.id}
                 onClick={() => go(c.id)}
                 data-testid={`menu-tab-${c.id}`}
-                className="shrink-0 rounded-full px-4 py-2 text-[12px] font-mono tracking-[0.12em] uppercase transition-colors duration-300"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-mono tracking-[0.12em] uppercase transition-colors duration-300"
                 style={
                   active === c.id
                     ? { background: "var(--navy)", color: "#fff" }
                     : { background: "var(--ice)", color: "var(--slate)" }
                 }
               >
+                {c.highlight && (
+                  <Star size={11} fill={active === c.id ? "#fff" : "var(--azure)"} stroke="none" />
+                )}
                 {c.title}
               </button>
             ))}

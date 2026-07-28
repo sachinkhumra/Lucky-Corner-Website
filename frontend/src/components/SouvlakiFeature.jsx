@@ -1,0 +1,64 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { GreekFlag } from "./GreekFlag";
+
+export const SouvlakiFeature = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+
+  return (
+    <section id="souvlaki" ref={ref} data-testid="souvlaki-feature" className="relative overflow-hidden py-24 lg:py-32" style={{ background: "var(--ice)" }}>
+      <div className="max-w-[1500px] mx-auto px-6 lg:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="flex items-center gap-3 mb-5">
+              <GreekFlag className="w-9 h-auto" />
+              <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--slate)]">
+                In-store now · Donvale
+              </span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-[var(--navy)] tracking-tight leading-[0.95]">
+              Greek Traditional <span className="italic text-[var(--azure)]">Souvláki.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-[var(--slate)] text-base lg:text-lg leading-relaxed">
+            Char-grilled lamb & chicken, hand-wrapped in warm pita with golden
+            chips, red onion and herbs — authentic Greek flavours, made the
+            traditional way.
+          </p>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 50, clipPath: "inset(8% 0% 0% 0%)" }}
+          whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden rounded-[3px]"
+          style={{ boxShadow: "0 50px 100px -50px rgba(0,42,84,0.55)", border: "1px solid var(--hair)" }}
+        >
+          <motion.img
+            src="/photos/souvlaki-banner.jpg"
+            alt="Lucky Corner Greek Traditional Souvlaki"
+            style={{ scale: imgScale }}
+            className="w-full h-auto block"
+          />
+        </motion.div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="#cat-gyros"
+            data-testid="souvlaki-menu-btn"
+            className="rounded-full px-7 py-3.5 text-white text-[13px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "var(--navy)" }}
+          >
+            See the Souvláki menu
+          </a>
+          <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--slate)]">
+            Authentic Greek flavours · Made the traditional way
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+};

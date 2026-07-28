@@ -22,6 +22,7 @@ export const MENU = [
     no: "01",
     title: "Fish",
     tagline: "Battered or grilled, cooked fresh to order.",
+    highlight: "House Favourite",
     items: [
       { name: "Fish of the Day", desc: "Ask our team for today's catch", price: "10" },
       { name: "Flake", desc: "The classic Aussie favourite", price: "12" },
@@ -58,6 +59,8 @@ export const MENU = [
     no: "03",
     title: "Souvlaki & Gyros",
     tagline: "A little Greek soul in every serve.",
+    highlight: "Our Signature",
+    strong: true,
     items: [
       { name: "Souvlaki — Lamb / Chicken / Fish", desc: "Char-grilled in warm Greek pita", price: "from $10" },
       { name: "Greek Style Souvlaki", desc: "Lamb or chicken, tomato, onion, garlic & mustard sauce, chips", price: "19.9" },

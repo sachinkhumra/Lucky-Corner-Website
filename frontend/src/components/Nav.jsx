@@ -5,6 +5,7 @@ import { CONTACT } from "../data/menu";
 
 const LINKS = [
   { label: "Story", href: "#story" },
+  { label: "Souvláki", href: "#souvlaki" },
   { label: "Menu", href: "#menu" },
   { label: "Visit", href: "#visit" },
 ];

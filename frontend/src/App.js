@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Manifesto } from "@/components/Manifesto";
 import { Showcase } from "@/components/Showcase";
+import { SouvlakiFeature } from "@/components/SouvlakiFeature";
 import { MenuSection } from "@/components/MenuSection";
 import { Footer } from "@/components/Footer";
 
@@ -54,6 +55,7 @@ function App() {
         <Marquee />
         <Manifesto />
         <Showcase />
+        <SouvlakiFeature />
         <MenuSection />
       </main>
       <Footer />
