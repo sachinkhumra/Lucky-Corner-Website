@@ -34,12 +34,12 @@ export const Nav = () => {
         <a href="#top" data-testid="nav-logo" className="flex items-center gap-3 group">
           <img
             src="/logo-transparent.png"
-            alt="Lucky Corner Fish & Chippery"
+            alt="Lucky Corner Fish, Chippery & Souvláki"
             className="h-16 w-16 object-contain transition-transform duration-500 group-hover:rotate-[8deg]"
           />
           <span className="font-mono text-[11px] tracking-[0.28em] uppercase text-[var(--navy)] hidden sm:block leading-tight">
             Lucky&nbsp;Corner
-            <span className="block text-[8px] tracking-[0.34em] text-[var(--slate)]">Fish &amp; Chippery</span>
+            <span className="block text-[8px] tracking-[0.34em] text-[var(--slate)]">Fish, Chippery &amp; Souvláki</span>
           </span>
         </a>
 

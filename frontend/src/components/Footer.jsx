@@ -7,10 +7,10 @@ export const Footer = () => (
     <div className="max-w-[1500px] mx-auto px-6 lg:px-12 pt-24 lg:pt-32">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
         <div className="flex items-center gap-5">
-          <img src="/logo-white.png" alt="Lucky Corner Fish & Chippery" className="h-20 w-20 lg:h-24 lg:w-24 object-contain" />
+          <img src="/logo-white.png" alt="Lucky Corner Fish, Chippery & Souvláki" className="h-20 w-20 lg:h-24 lg:w-24 object-contain" />
           <div>
             <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[var(--azure)] block">Visit Us</span>
-            <span className="font-display text-2xl lg:text-3xl">Lucky Corner Fish &amp; Chippery</span>
+            <span className="font-display text-2xl lg:text-3xl">Lucky Corner Fish, Chippery &amp; Souvláki</span>
           </div>
         </div>
         <span className="h-px flex-1 bg-white/15 hidden md:block max-w-[280px]" />
@@ -87,7 +87,7 @@ export const Footer = () => (
     <div className="border-t border-white/10">
       <div className="max-w-[1500px] mx-auto px-6 lg:px-12 py-6 flex flex-col sm:flex-row justify-between items-center gap-3">
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
-          © {new Date().getFullYear()} Lucky Corner Fish &amp; Chippery · {CONTACT.suburb}
+          © {new Date().getFullYear()} Lucky Corner Fish, Chippery &amp; Souvláki · {CONTACT.suburb}
         </span>
         <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/40">
           Καλή όρεξη · Greek family run
