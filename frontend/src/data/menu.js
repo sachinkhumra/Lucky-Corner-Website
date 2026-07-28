@@ -33,7 +33,7 @@ export const MENU = [
       { name: "Deep Sea Cod", desc: "", price: "10" },
       { name: "Flake Fingers", desc: "Crispy goujons", price: "11.5" },
     ],
-    note: "Grilled options (battered, crumbed or gluten-free) available — add $0.50.",
+    note: "Prefer it grilled, crumbed or gluten-free? Just ask — add $0.50.",
   },
   {
     id: "seafood",

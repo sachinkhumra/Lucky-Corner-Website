@@ -8,10 +8,11 @@ const rowReveal = {
   show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 } }),
 };
 
+const normalizeDecimals = (s) => s.replace(/\$(\d+)\.(\d)(?!\d)/g, "$$$1.$20");
 const priceLabel = (p) => {
   if (!p || p === "—") return "MP";
-  if (p.includes("$")) return p;
-  return /^\d/.test(p) ? `$${p}` : p;
+  const s = p.includes("$") ? p : /^\d/.test(p) ? `$${p}` : p;
+  return normalizeDecimals(s);
 };
 
 const Category = ({ cat, total }) => (
