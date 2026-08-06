@@ -115,11 +115,8 @@ export const Hero = () => {
             initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-            className="relative aspect-[4/5] w-full max-w-[460px] mx-auto"
-            style={{
-              maskImage: "radial-gradient(ellipse 82% 82% at 50% 45%, #000 52%, transparent 90%)",
-              WebkitMaskImage: "radial-gradient(ellipse 82% 82% at 50% 45%, #000 52%, transparent 90%)",
-            }}
+            className="relative aspect-[4/5] w-full max-w-[440px] mx-auto rounded-[2px] overflow-hidden"
+            style={{ boxShadow: "0 40px 90px -40px rgba(0,42,84,0.55)" }}
           >
             <motion.img
               src={HERO_IMG}
@@ -128,8 +125,8 @@ export const Hero = () => {
               className="w-full h-full object-cover"
             />
             <div
-              className="absolute inset-0"
-              style={{ background: "radial-gradient(ellipse 70% 70% at 50% 42%, transparent 55%, #ffffff 100%)" }}
+              className="absolute inset-0 mix-blend-multiply opacity-25"
+              style={{ background: "radial-gradient(circle at 50% 30%, transparent 40%, var(--navy) 130%)" }}
             />
           </motion.div>
 
