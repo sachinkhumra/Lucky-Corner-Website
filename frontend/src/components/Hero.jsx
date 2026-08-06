@@ -3,9 +3,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ShoppingBag } from "lucide-react";
 import { CONTACT } from "../data/menu";
 
-const HERO_IMG = "/photos/fishchips.jpg";
+const HERO_IMG = "/photos/hero-spread.jpg";
 
-const LINES = ["Fish & chips", "with heart,", "heritage", "& flavour."];
+const LINES = ["Fish & chips,", "chicken", "& Greek", "souvláki."];
 
 const lineParent = {
   hidden: {},
@@ -120,7 +120,7 @@ export const Hero = () => {
           >
             <motion.img
               src={HERO_IMG}
-              alt="Golden fish and chips"
+              alt="Lucky Corner fish & chips, chicken and souvlaki spread"
               style={{ scale: imgScale }}
               className="w-full h-full object-cover"
             />
