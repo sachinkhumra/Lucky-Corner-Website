@@ -4,6 +4,8 @@ import { Star } from "lucide-react";
 import { MENU } from "../data/menu";
 import { GreekFlag } from "./GreekFlag";
 
+const ORDERED_MENU = [...MENU].sort((a, b) => a.no.localeCompare(b.no));
+
 const rowReveal = {
   hidden: { opacity: 0, y: 18 },
   show: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 } }),
@@ -110,7 +112,7 @@ const Category = ({ cat, total }) => (
 );
 
 export const MenuSection = () => {
-  const [active, setActive] = useState(MENU[0].id);
+  const [active, setActive] = useState(ORDERED_MENU[0].id);
 
   const go = (id) => {
     setActive(id);
@@ -133,7 +135,7 @@ export const MenuSection = () => {
       <div className="sticky top-20 z-30 mt-12" style={{ background: "rgba(255,255,255,0.82)", backdropFilter: "blur(16px)", borderTop: "1px solid var(--hair)", borderBottom: "1px solid var(--hair)" }}>
         <div className="max-w-[1500px] mx-auto px-6 lg:px-12">
           <div className="flex gap-2 overflow-x-auto py-4 no-scrollbar">
-            {MENU.map((c) => (
+            {ORDERED_MENU.map((c) => (
               <button
                 key={c.id}
                 onClick={() => go(c.id)}
@@ -156,8 +158,8 @@ export const MenuSection = () => {
       </div>
 
       <div className="max-w-[1500px] mx-auto px-6 lg:px-12 pb-10">
-        {MENU.map((cat) => (
-          <Category key={cat.id} cat={cat} total={String(MENU.length).padStart(2, "0")} />
+        {ORDERED_MENU.map((cat) => (
+          <Category key={cat.id} cat={cat} total={String(ORDERED_MENU.length).padStart(2, "0")} />
         ))}
       </div>
       <style>{`.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}`}</style>

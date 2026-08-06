@@ -20,7 +20,7 @@ export const CONTACT = {
 export const MENU = [
   {
     id: "fish",
-    no: "01",
+    no: "02",
     title: "Fish",
     tagline: "Battered or grilled, cooked fresh to order.",
     highlight: "House Favourite",
@@ -39,7 +39,7 @@ export const MENU = [
   },
   {
     id: "seafood",
-    no: "02",
+    no: "03",
     title: "Seafood & Calamari",
     tagline: "Clean, fresh seafood — never frozen.",
     items: [
@@ -57,7 +57,7 @@ export const MENU = [
   },
   {
     id: "gyros",
-    no: "03",
+    no: "01",
     title: "Souvlaki & Gyros",
     tagline: "A little Greek soul in every serve.",
     highlight: "Our Signature",
