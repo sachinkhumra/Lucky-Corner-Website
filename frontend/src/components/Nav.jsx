@@ -83,6 +83,14 @@ export const Nav = () => {
             <Phone size={15} strokeWidth={2.4} />
           </a>
 
+          <a
+            href="#menu"
+            data-testid="nav-mobile-menu-tab"
+            className="md:hidden inline-flex items-center rounded-full px-4 py-2.5 text-[12px] font-mono tracking-[0.15em] uppercase border border-[var(--hair)] text-[var(--navy)] bg-white/60"
+          >
+            Menu
+          </a>
+
           <button
             onClick={() => setOpen((v) => !v)}
             data-testid="nav-mobile-toggle"

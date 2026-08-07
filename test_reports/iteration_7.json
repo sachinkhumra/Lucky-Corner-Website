@@ -1,0 +1,23 @@
+{
+  "summary": "Frontend-only regression test of the newly added mobile header 'Menu' pill (nav-mobile-menu-tab) on the Lucky Corner site. Verified at 390x844 and 1440x900: pill visibility/placement, header horizontal overflow, scroll-to-menu behaviour, hamburger dropdown, desktop non-regression, console errors. All checks passed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile header (390px)", "issues": ["Header row fits exactly with no slack: hamburger right edge is at x=366px which equals the 390px viewport minus the 24px px-6 padding (0px spare). Not broken today, but any future addition/longer label in the right control group will overflow. Consider reducing gap or px on <sm.", "Minor redundancy: the hamburger dropdown still contains a 'Menu' link in addition to the new header 'Menu' pill (harmless, informational)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Nav.jsx: mobile right-control group has zero horizontal slack at 390px; add a defensive shrink (e.g. gap-2 or px-3 on the Menu pill under sm) before adding any further header controls."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "not tested", "frontend": "100%"},
+  "seed_data_creation": "None (static marketing site)",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Measured mobile header boxes at 390px: logo x=24 w=64, nav-ubereats-btn x=132.8 w=46 (icon-only, label hidden as expected), nav-call-btn x=188.8 w=44, nav-mobile-menu-tab x=242.8 w=69.2, nav-mobile-toggle x=322 w=44 -> right edge 366. document.documentElement.scrollWidth=390 == innerWidth=390 (no overflow, single row, nothing cut off). Clicking nav-mobile-menu-tab moved scrollY 0 -> 5154 with menu-section top=96px (clears the 80px fixed header) after ~2.5s Lenis animation. Hamburger opens nav-mobile-menu with all 4 links + nav-mobile-ubereats and closes correctly. Desktop 1440x900: nav-mobile-menu-tab and nav-mobile-toggle hidden; inline nav-link-story/souvláki/menu/visit all visible; no desktop overflow. Zero console/page errors on both viewports.",
+  "rca_of_the_issue": "N/A - no defects reproduced."
+}
