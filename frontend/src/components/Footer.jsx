@@ -105,5 +105,13 @@ export const Footer = () => (
         </span>
       </div>
     </div>
+
+    <div className="border-t border-white/10">
+      <div className="max-w-[1500px] mx-auto px-6 lg:px-12 py-3 text-center">
+        <span data-testid="footer-credit" className="font-mono text-[9px] tracking-[0.2em] uppercase text-white/30">
+          Created by ClientSpark · Sachin Khumra
+        </span>
+      </div>
+    </div>
   </footer>
 );
