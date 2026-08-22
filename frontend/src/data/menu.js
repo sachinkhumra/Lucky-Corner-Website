@@ -7,7 +7,7 @@ export const CONTACT = {
   phoneHref: "tel:+61388289658",
   website: "www.luckycornerfc.com.au",
   websiteHref: "https://www.luckycornerfc.com.au",
-  uberEats: "https://www.ubereats.com/au/store/lucky-corner/VTbFBse7UUunTV0dUmRKXg?diningMode=DELIVERY&ps=1&surfaceName=",
+  orderUrl: "https://luckycorner.orderfoods.com.au/h5/#/pages/shop/shop?sid=3356",
   established: "Donvale",
   hours: [
     { day: "Mon – Thu", time: "11:00 — 20:30" },

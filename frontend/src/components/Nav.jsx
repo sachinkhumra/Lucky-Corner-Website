@@ -63,15 +63,15 @@ export const Nav = () => {
 
         <div className="flex items-center gap-2">
           <a
-            href={CONTACT.uberEats}
+            href={CONTACT.orderUrl}
             target="_blank"
             rel="noreferrer"
-            data-testid="nav-ubereats-btn"
-            className="inline-flex items-center gap-2 rounded-full px-3.5 sm:px-5 py-2.5 text-black text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-            style={{ background: "#06C167" }}
+            data-testid="nav-order-btn"
+            className="inline-flex items-center gap-2 rounded-full px-3.5 sm:px-5 py-2.5 text-white text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "var(--azure)" }}
           >
             <ShoppingBag size={14} strokeWidth={2.4} />
-            <span className="hidden sm:inline">Uber Eats</span>
+            <span className="hidden sm:inline">Order Food</span>
           </a>
           <a
             href={CONTACT.phoneHref}
@@ -126,16 +126,16 @@ export const Nav = () => {
                 </a>
               ))}
               <a
-                href={CONTACT.uberEats}
+                href={CONTACT.orderUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setOpen(false)}
-                data-testid="nav-mobile-ubereats"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-black text-[13px] font-mono tracking-[0.15em] uppercase"
-                style={{ background: "#06C167" }}
+                data-testid="nav-mobile-order"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-full py-3.5 text-white text-[13px] font-mono tracking-[0.15em] uppercase"
+                style={{ background: "var(--azure)" }}
               >
                 <ShoppingBag size={15} strokeWidth={2.4} />
-                Order on Uber Eats
+                Order Food Online
               </a>
             </div>
           </motion.div>

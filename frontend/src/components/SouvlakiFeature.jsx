@@ -31,15 +31,15 @@ export const SouvlakiFeature = () => {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={CONTACT.uberEats}
+              href={CONTACT.orderUrl}
               target="_blank"
               rel="noreferrer"
-              data-testid="souvlaki-ubereats-btn"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-black text-[13px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-              style={{ background: "#06C167" }}
+              data-testid="souvlaki-order-btn"
+              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-white text-[13px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+              style={{ background: "var(--azure)" }}
             >
               <ShoppingBag size={15} strokeWidth={2.4} />
-              Order on Uber Eats
+              Order Food Online
             </a>
             <a
               href="#cat-gyros"

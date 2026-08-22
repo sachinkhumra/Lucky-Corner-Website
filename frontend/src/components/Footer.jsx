@@ -53,15 +53,15 @@ export const Footer = () => (
             {CONTACT.website}
           </a>
           <a
-            href={CONTACT.uberEats}
+            href={CONTACT.orderUrl}
             target="_blank"
             rel="noreferrer"
-            data-testid="footer-ubereats"
-            className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-black text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-            style={{ background: "#06C167" }}
+            data-testid="footer-order"
+            className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-white text-[12px] font-mono tracking-[0.15em] uppercase transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            style={{ background: "var(--azure)" }}
           >
             <ShoppingBag size={15} strokeWidth={2.4} />
-            Order on Uber Eats
+            Order Food Online
           </a>
         </div>
 
