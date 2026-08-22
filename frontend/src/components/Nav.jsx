@@ -71,7 +71,7 @@ export const Nav = () => {
             style={{ background: "var(--azure)" }}
           >
             <ShoppingBag size={14} strokeWidth={2.4} />
-            <span className="hidden sm:inline">Order Food</span>
+            <span className="hidden sm:inline">Online Order</span>
           </a>
           <a
             href={CONTACT.phoneHref}
@@ -135,7 +135,7 @@ export const Nav = () => {
                 style={{ background: "var(--azure)" }}
               >
                 <ShoppingBag size={15} strokeWidth={2.4} />
-                Order Food Online
+                Online Order
               </a>
             </div>
           </motion.div>

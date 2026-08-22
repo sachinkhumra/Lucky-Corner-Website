@@ -89,7 +89,7 @@ export const Hero = () => {
               style={{ background: "var(--azure)" }}
             >
               <ShoppingBag size={15} strokeWidth={2.4} />
-              Order Food Online
+              Online Order
             </a>
             <a
               href="#menu"

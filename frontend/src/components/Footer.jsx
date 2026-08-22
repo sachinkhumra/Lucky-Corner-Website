@@ -61,7 +61,7 @@ export const Footer = () => (
             style={{ background: "var(--azure)" }}
           >
             <ShoppingBag size={15} strokeWidth={2.4} />
-            Order Food Online
+            Online Order
           </a>
         </div>
 
